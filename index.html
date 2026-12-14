@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhenzhong Shen — Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Zhenzhong Shen. Research in Multi-Agent Reinforcement Learning, Strategic Self-Play, Theory of Mind, Causal Credit Assignment, and LLM Reasoning." />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --ink-light: #6B7280;
+      --accent: #1E3A5F;
+      --accent-soft: #EFF6FF;
+      --accent-link: #1D4ED8;
+      --border: #E5E7EB;
+      --tag-bg: #F3F4F6;
+      --tag-text: #1F2937;
+      --badge-bg: #FEF3C7;
+      --badge-text: #92400E;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.04), 0 6px 20px rgba(17, 24, 39, 0.03);
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1120;
+        --surface: #111827;
+        --ink: #F3F4F6;
+        --ink-muted: #CBD5E1;
+        --ink-light: #94A3B8;
+        --accent: #93C5FD;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-link: #60A5FA;
+        --border: #1F2937;
+        --tag-bg: #1E293B;
+        --tag-text: #E2E8F0;
+        --badge-bg: rgba(217, 119, 6, 0.2);
+        --badge-text: #FCD34D;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-link);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-brand:hover { text-decoration: none; opacity: 0.8; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--accent-link); text-decoration: none; }
+
+    /* Main Container */
+    main.container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+    }
+
+    /* Profile Header */
+    section.profile {
+      display: grid;
+      grid-template-columns: 1fr 156px;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+    @media (max-width: 680px) {
+      section.profile {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .avatar-box { order: -1; }
+    }
+
+    .profile h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .affiliation {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--ink-light);
+    }
+    .bio {
+      margin: 0 0 18px;
+      font-size: 15.2px;
+      color: var(--ink-muted);
+    }
+    .bio strong { color: var(--ink); font-weight: 600; }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .contact-pill:hover {
+      border-color: var(--accent-link);
+      color: var(--accent-link);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .contact-pill.muted {
+      color: var(--ink-light);
+      cursor: default;
+    }
+    .contact-pill.muted:hover {
+      border-color: var(--border);
+      color: var(--ink-light);
+      transform: none;
+    }
+
+    .avatar-box {
+      width: 156px;
+      height: 156px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1E3A5F 0%, #0F766E 100%);
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 42px;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+    .avatar-box span.sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section.block {
+      margin-bottom: 38px;
+    }
+    section.block h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    /* Research Interest Cards */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .interests-grid { grid-template-columns: 1fr; }
+    }
+    .interest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .interest-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .interest-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Placeholder Cards (Coming Soon) */
+    .coming-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .coming-card .title {
+      font-weight: 650;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .coming-card .desc {
+      font-size: 13.8px;
+      color: var(--ink-light);
+    }
+    .badge-soon {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    /* News List */
+    ul.news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    ul.news-list li {
+      display: flex;
+      gap: 16px;
+      padding: 8px 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    .news-date {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 78px;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.8px;
+      color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">Zhenzhong Shen</a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#news">News</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Profile / Bio -->
+    <section class="profile">
+      <div>
+        <h1>Zhenzhong Shen</h1>
+        <!-- TODO: Replace with your institution & degree / title -->
+        <p class="affiliation">AI Researcher · Multi-Agent RL &amp; LLM Reasoning</p>
+
+        <p class="bio">
+          Welcome to my homepage! I work on <strong>Reinforcement Learning for Large Language Models</strong>,
+          focusing on <strong>multi-agent self-play</strong>, <strong>causal &amp; counterfactual credit assignment</strong>,
+          and <strong>Theory of Mind (ToM)</strong> in strategic asymmetric-information communication games.
+          My broader goal is to develop principled, verifier-free RL algorithms that cultivate rigorous reasoning,
+          epistemic calibration, and out-of-domain generalization in foundation models.
+        </p>
+
+        <div class="contact-row">
+          <!-- TODO: Replace your.email@example.com with your real email address -->
+          <a class="contact-pill" href="mailto:your.email@example.com">
+            ✉ Email: your.email@example.com
+          </a>
+          <a class="contact-pill" href="https://github.com/Zhenzhong-SHEN" target="_blank" rel="noopener">
+            ⌘ GitHub
+          </a>
+          <span class="contact-pill muted">🎓 Google Scholar (Coming Soon)</span>
+          <span class="contact-pill muted">📄 CV (Coming Soon)</span>
+        </div>
+      </div>
+
+      <!-- Optional: Replace this monogram block with <img src="avatar.jpg" alt="Zhenzhong Shen" ...> later -->
+      <div class="avatar-box" aria-label="Zhenzhong Shen monogram">
+        ZS
+        <span class="sub">Research</span>
+      </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section class="block" id="research">
+      <h2>Research Interests</h2>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <h3>Multi-Agent Self-Play &amp; Strategic Games</h3>
+          <p>Training LLMs in mixed cooperative-competitive asymmetric-information environments (e.g., Decrypto, social deduction, and imperfect-information games) without external judges.</p>
+        </div>
+        <div class="interest-card">
+          <h3>Causal &amp; Counterfactual Credit Assignment</h3>
+          <p>Bridging cooperative game theory (Shapley attribution) and counterfactual interventions to solve long-horizon multi-turn credit assignment and variance reduction.</p>
+        </div>
+        <div class="interest-card">
+          <h3>Active Theory of Mind &amp; Semantic Wiretap Channels</h3>
+          <p>Moving beyond passive belief tracking toward active belief steering across heterogeneous listeners with asymmetric private knowledge.</p>
+        </div>
+        <div class="interest-card">
+          <h3>LLM Reasoning, Faithfulness &amp; Calibration</h3>
+          <p>Studying emergent out-of-domain generalization from strategic RL to mathematical/scientific reasoning, hallucination resistance, anti-sycophancy, and probability calibration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Publications -->
+    <section class="block" id="publications">
+      <h2>Selected Publications &amp; Preprints</h2>
+      <div class="coming-card">
+        <div>
+          <div class="title">Manuscripts in Preparation</div>
+          <div class="desc">Papers on Counterfactual Epistemic Credit Assignment (CECA) and Active Theory of Mind in strategic LLM self-play are currently in progress.</div>
+        </div>
+        <span class="badge-soon">Coming Soon</span>
+      </div>
+    </section>
+
+    <!-- Open-Source Projects -->
+    <section class="block" id="projects">
+      <h2>Open-Source Projects</h2>
+      <div class="coming-card">
+        <div>
+          <div class="title">Code &amp; Evaluation Benchmarks</div>
+          <div class="desc">Reproducible training code, multi-game self-play environments, and zero-judge evaluation suites will be released upon publication.</div>
+        </div>
+        <span class="badge-soon">Coming Soon</span>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="block" id="news">
+      <h2>News</h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">2026.12</span>
+          <span>Launched my personal academic homepage. Publications and open-source releases coming soon!</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 Zhenzhong Shen · Built with clean static HTML/CSS · Hosted on GitHub Pages
+    </footer>
+  </main>
+</body>
+</html>
